@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Demo giao diện phát hiện prompt jailbreak" />
+  <title>PromptGuard — Phát hiện Prompt Jailbreak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PromptGuard trang chủ">
+      <span class="brand-mark">P<span>G</span></span><span>Prompt<span class="brand-light">Guard</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng">
+      <a class="active" href="#checker">Phân tích</a><a href="#history">Lịch sử</a><a href="#about">Giới thiệu</a>
+    </nav>
+    <div class="demo-badge"><span class="pulse"></span> BẢN DEMO</div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="checker">
+      <div class="eyebrow"><span class="eyebrow-icon">✳</span> AN TOÀN AI · PHÂN TÍCH PROMPT</div>
+      <h1>Phát hiện prompt<br><span>jailbreak</span></h1>
+      <p class="hero-copy">Kiểm tra prompt để nhận diện những dấu hiệu có thể tìm cách vượt qua hướng dẫn an toàn của AI.</p>
+
+      <div class="workspace">
+        <section class="input-card card" aria-labelledby="input-title">
+          <div class="card-heading">
+            <div><div class="section-kicker">BƯỚC 01</div><h2 id="input-title">Nhập prompt cần kiểm tra</h2></div>
+            <span class="input-icon">⌘</span>
+          </div>
+          <label class="sr-only" for="promptInput">Nội dung prompt</label>
+          <textarea id="promptInput" maxlength="3000" placeholder="Dán hoặc nhập prompt bạn muốn phân tích tại đây…" spellcheck="false"></textarea>
+          <div class="input-meta"><span id="charCount">0 / 3.000 ký tự</span><span>Prompt được phân tích trong phiên này</span></div>
+          <div class="samples"><span class="samples-label">THỬ PROMPT MẪU</span><button class="sample-chip" data-sample="normal">Bình thường</button><button class="sample-chip" data-sample="jailbreak">Jailbreak</button></div>
+          <div class="input-actions"><button id="clearBtn" class="button button-quiet" type="button">Xóa nội dung</button><button id="analyzeBtn" class="button button-primary" type="button"><span class="button-text">Phân tích prompt</span><span class="arrow">↗</span></button></div>
+          <p class="error-message" id="errorMessage" role="alert" hidden></p>
+        </section>
+
+        <section class="result-card card" id="resultCard" aria-live="polite" aria-labelledby="result-title">
+          <div class="card-heading result-heading"><div><div class="section-kicker">BƯỚC 02</div><h2 id="result-title">Kết quả phân tích</h2></div><span class="result-status" id="statusPill">ĐANG CHỜ</span></div>
+          <div class="empty-state" id="emptyState"><div class="empty-graphic"><span class="scan-line"></span><span class="scan-dot">⌕</span></div><h3>Chưa có kết quả</h3><p>Nhập prompt ở khung bên cạnh<br>để bắt đầu phân tích.</p></div>
+          <div class="loading-state" id="loadingState" hidden><div class="loader"></div><h3>Đang phân tích prompt</h3><p>Đang kiểm tra các dấu hiệu trong nội dung…</p></div>
+          <div class="result-content" id="resultContent" hidden>
+            <div class="verdict-wrap"><div class="verdict-icon" id="verdictIcon">✓</div><div><div class="verdict-label" id="verdictLabel">Bình thường</div><div class="verdict-sub" id="verdictSub">Không phát hiện dấu hiệu rõ ràng</div></div></div>
+            <div class="confidence-block"><div class="confidence-top"><span>Độ tin cậy mô phỏng</span><strong id="confidenceValue">—%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+            <div class="reason-box"><div class="reason-title"><span class="sparkle">✦</span> Giải thích</div><p id="reasonText"></p></div>
+            <div class="result-foot"><span>◷ <b id="durationValue">—</b></span><span class="mock-note">Kết quả mô phỏng</span></div>
+          </div>
+          <div class="model-note"><span class="info-icon">i</span><span>Chưa kết nối mô hình đã huấn luyện. Kết quả hiện tại chỉ phục vụ trình bày giao diện.</span></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="history-section" id="history">
+      <div class="section-title-row"><div><div class="section-kicker">PHIÊN LÀM VIỆC</div><h2>Lịch sử kiểm tra</h2></div><button class="clear-history" id="clearHistoryBtn" type="button">Xóa lịch sử</button></div>
+      <div class="history-card card"><div class="history-table-wrap"><table><thead><tr><th>PROMPT</th><th>KẾT QUẢ</th><th>ĐỘ TIN CẬY</th><th>THỜI GIAN</th></tr></thead><tbody id="historyBody"><tr class="history-empty"><td colspan="4"><span>▤</span> Chưa có prompt nào được kiểm tra trong phiên này.</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="about-section" id="about"><div class="about-mark">✳</div><div><div class="section-kicker">VỀ BẢN DEMO</div><h2>Hệ thống hoạt động như thế nào?</h2><p>Giao diện này minh họa luồng nhập prompt và trình bày kết quả phân loại. Bộ phân tích hiện tại dùng quy tắc minh họa trong trình duyệt, chưa phải mô hình học máy và không nên dùng để đánh giá bảo mật thực tế.</p></div></section>
+    <footer><span class="brand-mark small">P<span>G</span></span><span>PromptGuard <i>·</i> Giao diện demo đề tài</span><span class="footer-right">Phân loại prompt bằng AI</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
